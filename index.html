@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ArahAI - Asisten Akademik AI</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f0f0f",
+                        "background-light": "#ffffff",
+                        "background-dark": "#191919",
+                        "surface-light": "#f5f5f5",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem", 
+                        "lg": "0.75rem", 
+                        "xl": "1rem", 
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Custom scrollbar hiding for clean mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-primary dark:text-white">
+<!-- Sticky Navbar -->
+<nav class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-gray-100">
+<div class="flex items-center justify-between px-4 py-3 max-w-md mx-auto md:max-w-full md:px-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-2xl font-bold">school</span>
+<h2 class="text-lg font-black tracking-tight">ArahAI</h2>
+</div>
+<button class="p-2 -mr-2 text-primary hover:bg-gray-100 rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="w-full max-w-md mx-auto md:max-w-full overflow-hidden bg-white">
+<!-- Hero Section -->
+<section class="px-5 pt-10 pb-12 flex flex-col gap-8 md:items-center md:text-center md:max-w-3xl md:mx-auto">
+<div class="space-y-4">
+<h1 class="text-4xl md:text-5xl font-black leading-[1.1] tracking-tight text-primary">
+                    Bingung Pilih Mata Kuliah? Biarkan AI Menyusunkan KRS Terbaik untukmu.
+                </h1>
+<p class="text-gray-600 text-base leading-relaxed md:text-lg">
+                    Asisten akademik pribadi yang membantumu merencanakan studi tanpa drama, jadwal bentrok, atau salah ambil kelas.
+                </p>
+</div>
+<button class="w-full md:w-auto md:min-w-[240px] h-12 bg-primary text-white font-bold rounded-lg hover:bg-black/90 active:scale-95 transition-all text-base flex items-center justify-center gap-2">
+<span>Coba Gratis Sekarang</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<!-- Mockup Image -->
+<div class="mt-4 relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 shadow-sm" data-alt="Grayscale wireframe mockup of a mobile chat interface showing AI course recommendations">
+<div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1616469829941-c7200edec809?q=80&amp;w=1000&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3')] bg-cover bg-center grayscale opacity-90 contrast-125"></div>
+<!-- Mockup Overlay Effect -->
+<div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white via-white/50 to-transparent"></div>
+</div>
+</section>
+<!-- Problem Section -->
+<section class="bg-surface-light px-5 py-12 md:py-20">
+<div class="md:max-w-3xl md:mx-auto">
+<h2 class="text-2xl font-bold leading-tight mb-8">Kenapa memilih mata kuliah terasa sesulit memilih masa depan?</h2>
+<div class="space-y-6">
+<!-- Item 1 -->
+<div class="flex gap-4 items-start">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-primary mt-1">
+<span class="material-symbols-outlined text-lg">event_busy</span>
+</div>
+<div>
+<h3 class="font-bold text-primary mb-1">Jadwal Bentrok</h3>
+<p class="text-sm text-gray-600 leading-relaxed">Pusing mengatur jadwal manual agar tidak ada kelas yang bertabrakan di jam yang sama.</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4 items-start">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-primary mt-1">
+<span class="material-symbols-outlined text-lg">rule</span>
+</div>
+<div>
+<h3 class="font-bold text-primary mb-1">Syarat Rumit</h3>
+<p class="text-sm text-gray-600 leading-relaxed">Lelah mengecek puluhan prasyarat mata kuliah yang berbelit-belit di buku pedoman.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex gap-4 items-start">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-primary mt-1">
+<span class="material-symbols-outlined text-lg">sentiment_worried</span>
+</div>
+<div>
+<h3 class="font-bold text-primary mb-1">Takut Salah Ambil</h3>
+<p class="text-sm text-gray-600 leading-relaxed">Khawatir mengambil mata kuliah yang terlalu sulit atau tidak relevan dengan karir.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Solution Section -->
+<section class="px-5 py-12 md:py-20 bg-white">
+<div class="md:max-w-3xl md:mx-auto">
+<div class="flex flex-col gap-2 mb-8">
+<span class="text-xs font-bold uppercase tracking-widest text-gray-400">Solusi Cerdas</span>
+<h2 class="text-2xl font-bold leading-tight">Fitur Yang Mengerti Mahasiswa</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Card 1 -->
+<div class="p-5 rounded-xl border border-gray-200 bg-white hover:border-black transition-colors group">
+<div class="w-10 h-10 rounded-lg bg-black text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<h3 class="font-bold text-lg mb-2">Rekomendasi KRS</h3>
+<p class="text-sm text-gray-600">AI menyusun paket mata kuliah optimal berdasarkan IPK dan minatmu.</p>
+</div>
+<!-- Card 2 -->
+<div class="p-5 rounded-xl border border-gray-200 bg-white hover:border-black transition-colors group">
+<div class="w-10 h-10 rounded-lg bg-black text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<h3 class="font-bold text-lg mb-2">Validasi Prasyarat</h3>
+<p class="text-sm text-gray-600">Otomatis mengecek kelayakanmu mengambil mata kuliah tertentu.</p>
+</div>
+<!-- Card 3 -->
+<div class="p-5 rounded-xl border border-gray-200 bg-white hover:border-black transition-colors group">
+<div class="w-10 h-10 rounded-lg bg-black text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<h3 class="font-bold text-lg mb-2">Analisis Beban</h3>
+<p class="text-sm text-gray-600">Prediksi tingkat kesulitan semester agar kamu tidak burnout.</p>
+</div>
+<!-- Card 4 -->
+<div class="p-5 rounded-xl border border-gray-200 bg-white hover:border-black transition-colors group">
+<div class="w-10 h-10 rounded-lg bg-black text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+<h3 class="font-bold text-lg mb-2">Jadwal Anti-Bentrok</h3>
+<p class="text-sm text-gray-600">Visualisasi jadwal mingguan yang rapi dan bebas konflik waktu.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="px-5 py-12 bg-white md:max-w-3xl md:mx-auto">
+<h2 class="text-2xl font-bold mb-10 text-center">Cara Kerja KARSA</h2>
+<div class="relative pl-4 space-y-12 before:absolute before:left-[27px] before:top-2 before:bottom-2 before:w-px before:bg-gray-200">
+<!-- Step 1 -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center ring-4 ring-white">1</div>
+<h3 class="font-bold text-lg mb-1">Upload Transkrip</h3>
+<p class="text-sm text-gray-600">Unggah transkrip nilai terbarumu dalam format PDF. Privasi datamu dijamin aman.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-white border-2 border-primary text-primary text-xs font-bold flex items-center justify-center ring-4 ring-white">2</div>
+<h3 class="font-bold text-lg mb-1">Chat dengan AI</h3>
+<p class="text-sm text-gray-600">Katakan targetmu semester ini. "Saya ingin fokus ambil mata kuliah penjurusan Data Science."</p>
+</div>
+<!-- Step 3 -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 w-6 h-6 rounded-full bg-white border-2 border-primary text-primary text-xs font-bold flex items-center justify-center ring-4 ring-white">3</div>
+<h3 class="font-bold text-lg mb-1">Dapat Rekomendasi</h3>
+<p class="text-sm text-gray-600">Terima draf KRS lengkap dengan jadwal dan alasan pemilihan setiap mata kuliah.</p>
+</div>
+</div>
+</section>
+<!-- Feature Highlights -->
+<section class="py-12 bg-surface-light overflow-hidden">
+<div class="px-5 md:max-w-3xl md:mx-auto space-y-16">
+<!-- Highlight 1 -->
+<div class="flex flex-col gap-6">
+<div class="space-y-3">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">psychology</span>
+                            Reasoning AI
+                        </div>
+<h3 class="text-2xl font-bold">AI yang memberi alasan, bukan sekadar saran.</h3>
+<p class="text-gray-600 text-sm leading-relaxed">Setiap rekomendasi mata kuliah dilengkapi dengan alasan logis, seperti relevansi dengan karir atau keseimbangan beban tugas.</p>
+</div>
+<div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200" data-alt="UI snippet showing a course card with a reasoning tooltip explaining why this course fits the student's plan">
+<!-- Abstract UI Representation -->
+<div class="flex gap-3 mb-3">
+<div class="w-10 h-10 rounded bg-gray-100"></div>
+<div class="flex-1 space-y-2">
+<div class="h-4 w-2/3 bg-gray-800 rounded"></div>
+<div class="h-3 w-1/3 bg-gray-300 rounded"></div>
+</div>
+</div>
+<div class="p-3 bg-gray-50 rounded text-xs text-gray-600 border-l-2 border-black italic">
+                             "Mata kuliah ini prasyarat untuk Skripsi di semester depan. Sebaiknya diambil sekarang."
+                         </div>
+</div>
+</div>
+<!-- Highlight 2 -->
+<div class="flex flex-col gap-6">
+<div class="space-y-3">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">chat</span>
+                            Natural Chat
+                        </div>
+<h3 class="text-2xl font-bold">Bicara senyaman curhat dengan teman.</h3>
+<p class="text-gray-600 text-sm leading-relaxed">Tidak perlu bahasa kaku. Tanya jawab soal akademik layaknya sedang berkonsultasi dengan dosen wali yang santai.</p>
+</div>
+<div class="bg-white rounded-xl p-4 shadow-sm border border-gray-200 space-y-3" data-alt="Chat interface snippet showing a conversation between a student and the AI assistant">
+<!-- Chat Bubbles -->
+<div class="flex justify-end">
+<div class="bg-black text-white px-4 py-2 rounded-2xl rounded-tr-sm text-sm max-w-[85%]">
+                                 Kak, kalau aku ambil 24 SKS semester ini berat banget gak ya?
+                             </div>
+</div>
+<div class="flex justify-start">
+<div class="bg-gray-100 text-primary px-4 py-2 rounded-2xl rounded-tl-sm text-sm max-w-[90%]">
+                                 Berdasarkan riwayat nilaimu, 24 SKS masih aman. Tapi ingat, kamu ada 3 matkul dengan praktikum. Pastikan manajemen waktu oke ya!
+                             </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Section -->
+<section class="px-5 py-10 bg-white md:max-w-3xl md:mx-auto border-b border-gray-100">
+<h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-6 text-center">Standar Akademik</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-600">check_circle</span>
+<span class="text-sm font-medium text-gray-800">Sesuai Pedoman Akademik Dikti</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-600">check_circle</span>
+<span class="text-sm font-medium text-gray-800">Enkripsi Data Privasi Mahasiswa</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-600">check_circle</span>
+<span class="text-sm font-medium text-gray-800">Database Kurikulum Terupdate</span>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="px-5 py-12 bg-white md:max-w-3xl md:mx-auto">
+<h2 class="text-2xl font-bold mb-8">Pertanyaan Umum</h2>
+<div class="space-y-2">
+<!-- FAQ 1 -->
+<details class="group bg-white border border-gray-200 rounded-lg overflow-hidden">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none">
+<span class="font-medium text-primary">Apakah ArahAI gratis?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-4 pb-4 text-sm text-gray-600 leading-relaxed">
+                        Ya, fitur dasar rekomendasi KRS tersedia gratis untuk semua mahasiswa. Kami juga menawarkan paket Premium untuk analisis mendalam.
+                    </div>
+</details>
+<!-- FAQ 2 -->
+<details class="group bg-white border border-gray-200 rounded-lg overflow-hidden">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none">
+<span class="font-medium text-primary">Kampus mana saja yang didukung?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-4 pb-4 text-sm text-gray-600 leading-relaxed">
+                        Saat ini kami mendukung kurikulum umum mayoritas universitas di Indonesia. Anda bisa mengunggah buku pedoman spesifik jurusan Anda jika belum tersedia.
+                    </div>
+</details>
+<!-- FAQ 3 -->
+<details class="group bg-white border border-gray-200 rounded-lg overflow-hidden">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none">
+<span class="font-medium text-primary">Apakah data transkrip saya aman?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-4 pb-4 text-sm text-gray-600 leading-relaxed">
+                        Sangat aman. Data transkrip hanya digunakan untuk analisis sesi Anda dan tidak akan dibagikan ke pihak ketiga tanpa izin.
+                    </div>
+</details>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="px-5 py-16 bg-primary text-white text-center">
+<div class="md:max-w-xl md:mx-auto">
+<h2 class="text-3xl font-bold mb-4 tracking-tight">Ambil Keputusan Akademik dengan Percaya Diri.</h2>
+<p class="text-gray-400 mb-8">Bergabung dengan ribuan mahasiswa yang sudah bebas dari drama KRS.</p>
+<button class="w-full md:w-auto px-8 h-12 bg-white text-primary font-bold rounded-lg hover:bg-gray-100 active:scale-95 transition-all text-base">
+                    Mulai Gratis Sekarang
+                </button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-primary pt-8 pb-10 px-5 border-t border-gray-800">
+<div class="flex flex-col md:flex-row md:justify-between md:items-center gap-6 md:max-w-3xl md:mx-auto">
+<div class="text-white font-bold text-xl tracking-tight">ArahAI</div>
+<div class="flex flex-col md:flex-row gap-4 text-sm text-gray-400">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Contact Support</a>
+</div>
+<div class="text-xs text-gray-600">
+                    © 2023 ArahAI Inc.
+                </div>
+</div>
+</footer>
+</main>
+</body></html>
